@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — SpendSense</title>
+  <meta name="description" content="Articles on personal finance and investing in Sri Lanka, in English and සිංහල.">
+  <meta property="og:title" content="SpendSense Blog">
+  <meta property="og:description" content="Articles on personal finance and investing in Sri Lanka, in English and සිංහල.">
+  <meta name="theme-color" content="#0D1B11">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="blog.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html">
+      <img class="nav-pip" src="logo.png" alt="SpendSense logo" width="26" height="26">
+      <span class="nav-name">SpendSense</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="blog.html" class="active" aria-current="page">Blog</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="container">
+  <section class="blog-hero">
+    <div class="badge">Blog</div>
+    <h1>Money, in plain words.</h1>
+    <p>Articles on personal finance and investing in Sri Lanka, in English and <span lang="si">සිංහල</span>.</p>
+  </section>
+
+  <div class="filters" role="group" aria-label="Filter articles by language">
+    <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+    <button class="filter-btn" type="button" data-filter="en" aria-pressed="false">English</button>
+    <button class="filter-btn" type="button" data-filter="si" aria-pressed="false" lang="si">සිංහල</button>
+  </div>
+
+  <!-- To add an article: copy a card below, point href at the new page,
+       and set lang="en" or lang="si" on the <a>. Newest first. -->
+  <div class="post-grid" id="post-grid">
+
+    <a class="post-card" href="blog/land-investment-sri-lanka-si.html" lang="si" data-lang="si">
+      <img src="blog/images/land-investment.jpg" alt="" width="1156" height="530" loading="lazy">
+      <div class="post-card-body">
+        <div class="post-meta">
+          <span class="lang-tag" lang="en">සිංහල</span>
+          <time datetime="2026-12-01" lang="en">Dec 1, 2026</time>
+        </div>
+        <h2>ඉඩමක් ආයෝජනයක් විදිහට ගන්න එක ඇත්තටම හොඳද?</h2>
+        <p>ගොඩක් අය හිතන්නේ ලංකාවේ හොඳම ආයෝජනය ඉඩම් කියලා. නමුත් බදු, වියදම්, අවදානම් සහ liquidity එක සලකා බැලුවම කතාව වෙනස් වෙන්න පුළුවන්.</p>
+      </div>
+    </a>
+
+  </div>
+  <p class="empty-note" id="empty-note">No articles in this language yet.</p>
+</main>
+
+<footer class="footer-wrap">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-pip"></div>
+      <span>SpendSense</span>
+    </div>
+    <ul class="footer-links">
+      <li><a href="support.html">Support</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="mailto:spendsense.support@gmail.com">Contact</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 SpendSense</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('.filter-btn');
+    var cards = document.querySelectorAll('.post-card');
+    var note = document.getElementById('empty-note');
+
+    function apply(filter) {
+      var shown = 0;
+      cards.forEach(function (card) {
+        var match = filter === 'all' || card.dataset.lang === filter;
+        card.hidden = !match;
+        if (match) shown++;
+      });
+      buttons.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.filter === filter));
+      });
+      note.style.display = shown ? 'none' : 'block';
+      try { sessionStorage.setItem('blog-filter', filter); } catch (e) {}
+    }
+
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () { apply(b.dataset.filter); });
+    });
+
+    var saved = 'all';
+    try { saved = sessionStorage.getItem('blog-filter') || 'all'; } catch (e) {}
+    apply(saved);
+  })();
+</script>
+
+</body>
+</html>
