@@ -90,7 +90,7 @@ nav {
   letter-spacing: -1.5px; line-height: 1.1;
   margin-bottom: 16px;
 }
-.blog-hero p { font-size: 17px; color: var(--text-muted); max-width: 560px; }
+.blog-hero p { font-size: 17px; color: var(--text-muted); max-width: 680px; }
 
 .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 32px; }
 .filter-btn {
@@ -109,8 +109,8 @@ nav {
 }
 
 .post-grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 20px; padding-bottom: 96px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px; padding-bottom: 96px;
 }
 .post-card {
   display: flex; flex-direction: column;
@@ -121,7 +121,9 @@ nav {
 }
 .post-card:hover { border-color: var(--green-border); transform: translateY(-2px); }
 .post-card[hidden] { display: none; }
-.post-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+/* Card images use the same ratio as the original artwork (1156x530) so
+   nothing is cropped. Export future cover images at that ratio. */
+.post-card img { width: 100%; height: auto; aspect-ratio: 1156 / 530; object-fit: cover; display: block; }
 .post-card-body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 10px; }
 .post-meta { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text-dim); }
 .lang-tag {
@@ -133,6 +135,14 @@ nav {
 .post-card h2 { font-size: 19px; font-weight: 700; color: var(--text); line-height: 1.4; letter-spacing: -0.2px; }
 .post-card p  { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
 .post-card:lang(si) h2 { font-size: 18px; line-height: 1.55; }
+
+/* Newest visible article spans the full width (set from blog.html's script). */
+.post-card.featured { grid-column: 1 / -1; }
+.post-card.featured .post-card-body { padding: 28px 32px 34px; gap: 12px; }
+.post-card.featured h2 { font-size: 28px; line-height: 1.4; letter-spacing: -0.4px; }
+.post-card.featured p  { font-size: 16px; max-width: 680px; }
+.post-card.featured:lang(si) h2 { font-size: 26px; line-height: 1.6; letter-spacing: 0; }
+.post-card.featured:lang(si) p  { line-height: 1.9; }
 .post-card:lang(si) p  { line-height: 1.85; }
 .empty-note { display: none; color: var(--text-muted); padding: 0 0 96px; }
 
@@ -195,6 +205,12 @@ nav {
 .footer-copy  { font-size: 13px; color: var(--text-dim); }
 
 /* ── Responsive ────────────────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .post-grid { grid-template-columns: 1fr; gap: 20px; }
+  .post-card.featured .post-card-body { padding: 20px 22px 24px; }
+  .post-card.featured h2, .post-card.featured:lang(si) h2 { font-size: 22px; }
+}
 
 @media (max-width: 480px) {
   .container, .narrow { padding: 0 16px; }
